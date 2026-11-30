@@ -77,7 +77,7 @@
 	"bucket-query-invalid-join": "Недопустимое условие bucket.join(): $1",
 	"bucket-query-invalid-join-repeated": "Нельзя использовать bucket.join() по повторяемому полю: $1",
 	"bucket-query-join-syntax": "Недопустимый синтаксис для bucket.join()",
-	"bucket-query-join-limit": "Слишком много задействованных бакетов или категорий (всего $1/$2)"
+	"bucket-query-join-limit": "Слишком много задействованных бакетов или категорий (всего $1/$2)",
 	"bucket-query-non-scalar": "Недопустимое значения для директивы WHERE. Все значения должны быть скалярными",
 	"bucket-query-order-by-must-select": "Поле orderBy() также должно присутствовать в select(). Обнаружено: $1",
 	"bucket-query-order-by-direction": "Направление orderBy() должно быть ASC или DESC. Обнаружено: $1",
