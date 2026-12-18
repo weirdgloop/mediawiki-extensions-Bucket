@@ -155,9 +155,9 @@ class GeneralHandler implements
 		if ( $title->getNamespace() !== NS_BUCKET ) {
 			return;
 		}
-		$content = $this->revisionLookup->getRevisionByTitle( $title )->getContent( SlotRecord::MAIN );
+		$content = $this->revisionLookup->getRevisionByTitle( $title )?->getContent( SlotRecord::MAIN );
 		if ( !$content instanceof JsonContent || !$content->isValid() ) {
-			// This will fail anyway before saving.
+			// Either nothing was imported, or this will fail anyway before saving.
 			return;
 		}
 		$jsonSchema = $content->getData()->value;
