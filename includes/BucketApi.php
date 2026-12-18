@@ -24,10 +24,10 @@ class BucketApi extends ApiBase {
 	}
 
 	public function execute() {
-		$this->getMain()->setCacheMode( 'public' );
 		if ( $this->getUser()->pingLimiter( 'bucketapi', 1 ) ) {
 			return;
 		}
+		$this->getMain()->setCacheMode( 'public' );
 
 		$params = $this->extractRequestParams();
 
@@ -43,7 +43,7 @@ class BucketApi extends ApiBase {
 		}
 
 		$parser = $this->parserFactory->create();
-		$options = new ParserOptions( $this->getUser() );
+		$options = ParserOptions::newFromAnon();
 		$parser->startExternalParse( $title, $options, Parser::OT_HTML, true );
 		$engine = $this->engineFactory->getEngineForParser( $parser );
 		try {
