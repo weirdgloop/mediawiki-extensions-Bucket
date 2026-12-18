@@ -145,9 +145,14 @@ local function standardizeWhere(val)
             for k, v in pairs(val) do
                 table.insert(operands, {k, '=', v})
             end
-            if #operands > 1 then
+            if #operands == 0 then
+                -- empty .where({}) or .where(), treat it like there's no .where() condition
+                mw.log('ignored empty argument to bucket.where()')
+                return nil
+            elseif #operands > 1 then
                 return standardizeWhere({op = 'AND', operands = operands})
             else
+                -- exactly one condition
                 return standardizeWhere(operands[1])
             end
         elseif val[1] ~= nil and val[2] ~= nil then
