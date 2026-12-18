@@ -1,12 +1,14 @@
 {
 	"@metadata": {
 		"authors": [
-			"Leo768"
+			"Leo768",
+			"Bilin Tsui (anterdc99)"
 		]
 	},
 	"bucket-desc": "實現儲存與存取結構化資料的輕量型介面",
 	"bucket": "瀏覽貯體",
 	"right-editbucket": "編輯含有貯體綱要的頁面",
+	"action-editbucket": "編輯含有貯體綱要的頁面",
 	"bucket-sidebar-action": "檢視貯體",
 	"bucket-view-bucket-name": "貯體",
 	"bucket-view-help-bucket-name": "目前貯體名稱",
@@ -29,6 +31,7 @@
 	"bucket-page-dive-text": "深入了解此貯體",
 	"bucket-results-per-page-tooltip": "每頁顯示 $1 筆結果",
 	"bucket-delete-fail-in-use": "無法刪除非空之貯體。目前有 $1 個頁面寫入此貯體。",
+	"bucket-undelete-error": "無法還原頁面。請聯絡系統管理員",
 	"bucket-general-error": "錯誤",
 	"bucket-general-warning": "警告",
 	"bucket-php-type-error": "發生型別錯誤：$1",
@@ -37,11 +40,15 @@
 	"bucket-invalid-name-warning": "貯體名稱 $1 無效",
 	"bucket-capital-name-warning": "貯體名稱必須全為小寫字母，並使用底線而非空格",
 	"bucket-capital-name-error": "貯體名稱必須全為小寫字母",
+	"bucket-long-bucket-name-error": "貯體名稱「$1」過長。發現 $2 字元，上限為 $3 字元",
+	"bucket-long-field-name-error": "此貯體欄名「$1」過長。發現 $2 字元，上限為 $3 字元",
 	"bucket-no-exist-error": "貯體不存在",
 	"bucket-already-exist-error": "資料庫中已存在貯體的資料表",
 	"bucket-schema-outdated-error": "貯體綱要與資料表不符。請編輯貯體頁面以重新同步資料表",
 	"bucket-cannot-create-system-page": "無法為系統貯體建立頁面",
 	"bucket-put-syntax-error": "bucket.put() 的參數必須為表",
+	"bucket-put-repeated-total-too-long": "重複欄位過大。發現 $1 位元組，上限為 $2 位元組",
+	"bucket-put-text-too-long": "單一文字欄位資料過多。發現 $1 位元組，上限為 $2 位元組",
 	"bucket-put-total-too-long": "頁面向貯體寫入過多資料。嘗試寫入 $1 字元，上限為 $2 字元",
 	"bucket-put-function-value": "bucket.put() 的值不能是函數",
 	"bucket-put-system-field": "無法寫入保留欄位：$1",
@@ -67,6 +74,7 @@
 	"bucket-query-invalid-join": "bucket.join() 條件無效：$1",
 	"bucket-query-invalid-join-repeated": "無法於重複欄位使用 bucket.join()：$1",
 	"bucket-query-join-syntax": "bucket.join() 語法無效",
+	"bucket-query-join-limit": "所用貯體或分類過多（目前 $1 個，最多 $2 個）",
 	"bucket-query-non-scalar": "WHERE 陳述式中的值無效。所有值皆必須為純量",
 	"bucket-query-order-by-must-select": "orderBy() 的欄位必須也在 select() 中存在，但發現：$1",
 	"bucket-query-order-by-direction": "orderBy() 方向必須為 ASC 或 DESC，但發現：$1",
@@ -77,6 +85,7 @@
 	"bucket-query-must-be-type-type-string": "字串",
 	"bucket-query-null-invalid-operator": "只有「=」和「!=」是 bucket.Null() 有效的比較選項，但發現 $1",
 	"bucket-query-expected-category": "應為分類，但發現 $1",
+	"bucket-query-invalid-category-name": "分類無效：$1",
 	"bucket-query-total-time-expired": "頁面的貯體查詢執行逾時",
 	"bucket-limitreport-run-time": "貯體用時",
 	"bucket-limitreport-run-time-value": "$1/$2 秒",
