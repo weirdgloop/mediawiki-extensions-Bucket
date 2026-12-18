@@ -5,6 +5,7 @@ namespace MediaWiki\Extension\Bucket;
 use MediaWiki\Api\ApiBase;
 use MediaWiki\Api\ApiMain;
 use MediaWiki\Extension\Scribunto\EngineFactory;
+use MediaWiki\Extension\Scribunto\Engines\LuaCommon\LuaError;
 use MediaWiki\Extension\Scribunto\ScribuntoException;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Parser\ParserFactory;
@@ -51,9 +52,7 @@ class BucketApi extends ApiBase {
 
 		} catch ( ScribuntoException $e ) {
 			$this->getMain()->setCacheMode( 'private' );
-			$errorMsg = $e->getMessage();
-			// Remove the "Lua error in mw.ext.bucket.ua at line 85" text to clean up the error a little bit.
-			$errorMsg = preg_replace( '/Lua error in .+: /U', '', $errorMsg );
+			$errorMsg = $e instanceof LuaError ? $e->getLuaMessage() : $e->getMessage();
 			$this->getResult()->addValue( null, 'error', $errorMsg );
 			return;
 		}
