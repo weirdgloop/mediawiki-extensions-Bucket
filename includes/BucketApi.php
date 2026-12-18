@@ -25,7 +25,7 @@ class BucketApi extends ApiBase {
 
 	public function execute() {
 		if ( $this->getUser()->pingLimiter( 'bucketapi', 1 ) ) {
-			return;
+			$this->dieWithError( 'apierror-ratelimited' );
 		}
 		$this->getMain()->setCacheMode( 'public' );
 
@@ -34,13 +34,8 @@ class BucketApi extends ApiBase {
 		$title = $this->getTitle();
 
 		// The query param is a fully built lua string
-		if ( isset( $params['query'] ) ) {
-			$this->getResult()->addValue( null, 'bucketQuery', $params['query'] );
-			$questionString = '= mw.text.jsonEncode(' . $params['query'] . ')';
-		} else {
-			$this->getResult()->addValue( null, 'error', 'query parameter is required' );
-			return;
-		}
+		$this->getResult()->addValue( null, 'bucketQuery', $params['query'] );
+		$questionString = '= mw.text.jsonEncode(' . $params['query'] . ')';
 
 		$parser = $this->parserFactory->create();
 		$options = ParserOptions::newFromAnon();
@@ -55,6 +50,7 @@ class BucketApi extends ApiBase {
 			] );
 
 		} catch ( ScribuntoException $e ) {
+			$this->getMain()->setCacheMode( 'private' );
 			$errorMsg = $e->getMessage();
 			// Remove the "Lua error in mw.ext.bucket.ua at line 85" text to clean up the error a little bit.
 			$errorMsg = preg_replace( '/Lua error in .+: /U', '', $errorMsg );

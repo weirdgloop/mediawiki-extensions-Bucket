@@ -3,6 +3,7 @@
 namespace MediaWiki\Extension\Bucket;
 
 use MediaWiki\Api\ApiMain;
+use MediaWiki\Api\ApiUsageException;
 use MediaWiki\Extension\Bucket\Exception\SchemaException;
 use MediaWiki\Html\Html;
 use MediaWiki\Html\TemplateParser;
@@ -78,7 +79,11 @@ class BucketPageHelper {
 			]
 		);
 		$api = new ApiMain( $params );
-		$api->execute();
+		try {
+			$api->execute();
+		} catch ( ApiUsageException $e ) {
+			return [ 'error' => $e->getMessageObject()->text(), 'fields' => $returnSelectNames ];
+		}
 		$apiResult = $api->getResult()->getResultData();
 		$apiResult['fields'] = $returnSelectNames;
 		return $apiResult;
