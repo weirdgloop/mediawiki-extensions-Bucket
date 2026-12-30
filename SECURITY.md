@@ -1,6 +1,6 @@
-If you discover a security vulnerability in Bucket, please email <code>security (at) weirdgloop.org</code> with step-by-step instructions to reproduce the issue. We'll send you some RuneScape Wiki merch (probably a scarf!) and possibly a bug bounty payout.
+If you discover a security vulnerability in Bucket, please email <code>security (at) weirdgloop.org</code> with step-by-step instructions to reproduce the issue. We'll send you some RuneScape Wiki merch (probably a scarf!)
 
-Bug bounty payouts are solely at Weird Gloop's discretion, but will usually range between $200 and $2000, depending on the severity and type of vulnerability, and the level of access required to exploit it.
+We used to have a bug bounty payout system, but we have discontinued it as of December 30th, 2026 due to extremely high volume of low-quality reports. We will honor any bug bounty payouts of high and moderate-severity bugs that were reported before that date.
 
 **Examples of high-severity vulnerabilities:**
 * Leak of credentials or user data
